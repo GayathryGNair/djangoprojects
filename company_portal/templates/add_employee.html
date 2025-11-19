@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load crispy_forms_tags %}
+<h2 class="mb-3">Add Employee Record</h2>
+<form method="post" class="border p-4 bg-white rounded shadow-sm">
+    {% csrf_token %}
+    {{ form|crispy}}
+    <button type="submit" class="btn btn-primary">Add Employee</button>
+</form>
+{% endblock %}
+

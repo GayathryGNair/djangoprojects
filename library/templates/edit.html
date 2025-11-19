@@ -1,0 +1,12 @@
+ {% extends 'base.html' %}
+{% block content %}
+{%load crispy_forms_tags %}
+ {{book}}
+<h3 class="mb-4">Edit Book</h3>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form|crispy}}
+        <button type="submit" class="btn btn-dark">Add Book</button>
+    </form>
+</html>
+ {% endblock %}

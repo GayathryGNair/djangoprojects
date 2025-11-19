@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center">
+    <h1> Welcome to the Library</h1>
+{% if user.is_authenticated %}
+    {{user.username}}
+    {% else %}
+    guest
+    {% endif %}
+</div>
+{% endblock %}

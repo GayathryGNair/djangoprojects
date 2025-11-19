@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 style="text-align:center;">TodoApp</h2>
+<hr>
+
+<div class="row">
+
+    <!-- LEFT SIDE: Add New Task -->
+    <div class="left">
+        <h3>Add new task</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+            <label>Title</label><br>
+            {{ form.title }}<br>
+
+            <label>Description</label><br>
+            {{ form.description }}<br>
+
+            <label>Due Date</label><br>
+            {{ form.due_date }}<br>
+
+            <button type="submit">Add Task</button>
+        </form>
+    </div>
+
+    <!-- RIGHT SIDE: View Tasks -->
+    <div class="right">
+        <h3>Tasks to be completed</h3>
+
+        {% for task in tasks %}
+        <div class="task-box">
+            <p><b>Title:</b> {{ task.title }}</p>
+            <p><b>Description:</b> {{ task.description }}</p>
+            <p><b>Due Date:</b> {{ task.due_date }}</p>
+
+            <a href="{% url 'delete_task' task.id %}">
+                <button>Delete</button>
+            </a>
+
+            <a href="{% url 'edit_task' task.id %}">
+                <button>Edit</button>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+
+    <form method="POST">
+  {% csrf_token %}
+  {{ form|crispy }}
+  <div class="container p-5 mt-5 text-light w-50 border border-2 shadow">
+        <h3 class="text-center">School Details</h3>
+      <table class="table table-bordered  text-light">
+          <tr>
+              <th>Name</th>
+              <td>{{school.name}}</td>
+          </tr>
+           <tr>
+              <th>Location</th>
+              <td>{{school.location}}</td>
+          </tr>
+           <tr>
+              <th>Principal</th>
+              <td>{{school.principal}}</td>
+          </tr>
+      </table>
+      {% if user.is_authenticated %}
+      {% if user.is_superuser == False %}
+      <div>
+          <a class="btn btn-light" href="{% url 'studentjoin' school.id  %}">Join Now</a>
+  </div>
+      {% endif %}
+      {% endif %}
+  </div>
+{% endblock %}
